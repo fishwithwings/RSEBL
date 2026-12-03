@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T07:45:07.942379+00:00",
+  "updated_at": "2026-12-03T12:24:19.776290+00:00",
   "bsi": 3.0,
   "stocks": [
     {
@@ -9,8 +9,8 @@
       "price": 11.2,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 401.0,
-      "value": 4491.2,
+      "volume": 57.0,
+      "value": 638.4,
       "market_cap": "235.203M"
     },
     {
@@ -39,12 +39,12 @@
       "symbol": "BIL",
       "name": "BHUTAN INSURANCE LTD.",
       "pe_ratio": "N/A",
-      "price": 55.14,
-      "change": 0.44,
-      "change_pct": 0.8,
-      "volume": 653.0,
-      "value": 35960.71,
-      "market_cap": "3.308B"
+      "price": 54.06,
+      "change": -1.08,
+      "change_pct": -1.96,
+      "volume": 1714.0,
+      "value": 92783.11,
+      "market_cap": "3.244B"
     },
     {
       "symbol": "BNBL",
@@ -53,8 +53,8 @@
       "price": 24.84,
       "change": -0.05,
       "change_pct": -0.2,
-      "volume": 1200.0,
-      "value": 29808.0,
+      "volume": 1478.0,
+      "value": 36743.08,
       "market_cap": "12.127B"
     },
     {
@@ -71,13 +71,13 @@
     {
       "symbol": "BTCL",
       "name": "BHUTAN TOURISM CORPORATION LTD.",
-      "pe_ratio": 34.79,
-      "price": 550.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 26.0,
-      "value": 14300.0,
-      "market_cap": "1.152B"
+      "pe_ratio": 34.67,
+      "price": 548.09,
+      "change": -1.91,
+      "change_pct": -0.35,
+      "volume": 366.0,
+      "value": 192151.83,
+      "market_cap": "1.148B"
     },
     {
       "symbol": "DFAL",
@@ -119,8 +119,8 @@
       "price": 50.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 150.0,
-      "value": 7500.0,
+      "volume": 1551.0,
+      "value": 76898.58,
       "market_cap": "4.571B"
     },
     {
@@ -130,8 +130,8 @@
       "price": 34.65,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 302.0,
-      "value": 10415.98,
+      "volume": 40.0,
+      "value": 1386.0,
       "market_cap": "3.812B"
     },
     {
@@ -163,8 +163,8 @@
       "price": 67.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 1000.0,
-      "value": 67000.0,
+      "volume": 220.0,
+      "value": 14627.8,
       "market_cap": "10.720B"
     },
     {
@@ -185,8 +185,8 @@
       "price": 26.22,
       "change": 0.22,
       "change_pct": 0.85,
-      "volume": 10.0,
-      "value": 295.0,
+      "volume": 26.0,
+      "value": 681.72,
       "market_cap": "2.742B"
     }
   ]
