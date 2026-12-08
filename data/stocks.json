@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T23:42:52.479324+00:00",
+  "updated_at": "2026-12-08T21:50:56.240569+00:00",
   "bsi": 3.0,
   "stocks": [
     {
@@ -20,8 +20,8 @@
       "price": 119.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 34.0,
-      "value": 4167.04,
+      "volume": 35.0,
+      "value": 4170.25,
       "market_cap": "1.190B"
     },
     {
@@ -42,8 +42,8 @@
       "price": 54.06,
       "change": -1.08,
       "change_pct": -1.96,
-      "volume": 1100.0,
-      "value": 61600.0,
+      "volume": 14.0,
+      "value": 763.0,
       "market_cap": "3.244B"
     },
     {
@@ -53,8 +53,8 @@
       "price": 24.84,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 5514.0,
-      "value": 137850.0,
+      "volume": 4174.0,
+      "value": 102823.51,
       "market_cap": "12.127B"
     },
     {
@@ -64,8 +64,8 @@
       "price": 40.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 15.0,
-      "value": 600.0,
+      "volume": 10.0,
+      "value": 400.0,
       "market_cap": "99.734M"
     },
     {
@@ -75,20 +75,20 @@
       "price": 548.09,
       "change": -1.91,
       "change_pct": -0.35,
-      "volume": 1.0,
-      "value": 548.09,
+      "volume": 2.0,
+      "value": 1096.18,
       "market_cap": "1.148B"
     },
     {
       "symbol": "DFAL",
       "name": "DRUK FERRO ALLOYS LIMITED",
-      "pe_ratio": 55.88,
-      "price": 53.64,
-      "change": -0.07,
-      "change_pct": -0.13,
-      "volume": 40.0,
-      "value": 2200.0,
-      "market_cap": "1.461B"
+      "pe_ratio": 56.18,
+      "price": 53.93,
+      "change": 0.29,
+      "change_pct": 0.54,
+      "volume": 1200.0,
+      "value": 64694.4,
+      "market_cap": "1.469B"
     },
     {
       "symbol": "DPL",
@@ -108,8 +108,8 @@
       "price": 24.91,
       "change": 0.03,
       "change_pct": 0.12,
-      "volume": 240.0,
-      "value": 6000.0,
+      "volume": 659.0,
+      "value": 16481.59,
       "market_cap": "4.883B"
     },
     {
@@ -119,8 +119,8 @@
       "price": 50.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 1508.0,
-      "value": 75397.49,
+      "volume": 1210.0,
+      "value": 59206.81,
       "market_cap": "4.571B"
     },
     {
@@ -130,8 +130,8 @@
       "price": 34.65,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 2423.0,
-      "value": 83617.73,
+      "volume": 155.0,
+      "value": 5358.35,
       "market_cap": "3.812B"
     },
     {
@@ -152,8 +152,8 @@
       "price": 24.07,
       "change": -0.42,
       "change_pct": -1.71,
-      "volume": 586.0,
-      "value": 14105.02,
+      "volume": 1000.0,
+      "value": 24000.0,
       "market_cap": "1.440B"
     },
     {
@@ -163,8 +163,8 @@
       "price": 67.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 50.0,
-      "value": 3350.0,
+      "volume": 115.0,
+      "value": 7532.5,
       "market_cap": "10.720B"
     },
     {
@@ -185,8 +185,8 @@
       "price": 119.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 34.0,
-      "value": 4167.04,
+      "volume": 35.0,
+      "value": 4170.25,
       "market_cap": "1.190B"
     },
     {
@@ -207,8 +207,8 @@
       "price": 54.06,
       "change": -1.08,
       "change_pct": -1.96,
-      "volume": 1100.0,
-      "value": 61600.0,
+      "volume": 14.0,
+      "value": 763.0,
       "market_cap": "3.244B"
     },
     {
@@ -218,8 +218,8 @@
       "price": 24.84,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 5514.0,
-      "value": 137850.0,
+      "volume": 4174.0,
+      "value": 102823.51,
       "market_cap": "12.127B"
     },
     {
@@ -229,8 +229,8 @@
       "price": 40.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 15.0,
-      "value": 600.0,
+      "volume": 10.0,
+      "value": 400.0,
       "market_cap": "99.734M"
     },
     {
@@ -240,20 +240,20 @@
       "price": 548.09,
       "change": -1.91,
       "change_pct": -0.35,
-      "volume": 1.0,
-      "value": 548.09,
+      "volume": 2.0,
+      "value": 1096.18,
       "market_cap": "1.148B"
     },
     {
       "symbol": "DFAL",
       "name": "DRUK FERRO ALLOYS LIMITED",
-      "pe_ratio": 55.88,
-      "price": 53.64,
-      "change": -0.07,
-      "change_pct": -0.13,
-      "volume": 40.0,
-      "value": 2200.0,
-      "market_cap": "1.461B"
+      "pe_ratio": 56.18,
+      "price": 53.93,
+      "change": 0.29,
+      "change_pct": 0.54,
+      "volume": 1200.0,
+      "value": 64694.4,
+      "market_cap": "1.469B"
     },
     {
       "symbol": "DPL",
@@ -273,8 +273,8 @@
       "price": 24.91,
       "change": 0.03,
       "change_pct": 0.12,
-      "volume": 240.0,
-      "value": 6000.0,
+      "volume": 659.0,
+      "value": 16481.59,
       "market_cap": "4.883B"
     },
     {
@@ -284,8 +284,8 @@
       "price": 50.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 1508.0,
-      "value": 75397.49,
+      "volume": 1210.0,
+      "value": 59206.81,
       "market_cap": "4.571B"
     },
     {
@@ -295,8 +295,8 @@
       "price": 34.65,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 2423.0,
-      "value": 83617.73,
+      "volume": 155.0,
+      "value": 5358.35,
       "market_cap": "3.812B"
     },
     {
@@ -317,8 +317,8 @@
       "price": 24.07,
       "change": -0.42,
       "change_pct": -1.71,
-      "volume": 586.0,
-      "value": 14105.02,
+      "volume": 1000.0,
+      "value": 24000.0,
       "market_cap": "1.440B"
     },
     {
@@ -328,20 +328,20 @@
       "price": 67.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 50.0,
-      "value": 3350.0,
+      "volume": 115.0,
+      "value": 7532.5,
       "market_cap": "10.720B"
     },
     {
       "symbol": "STCB",
       "name": "STATE TRADING CORPORATION OF BHUTAN LTD.",
-      "pe_ratio": 7.83,
-      "price": 39.15,
-      "change": -0.05,
-      "change_pct": -0.13,
-      "volume": 15.0,
-      "value": 600.0,
-      "market_cap": "1.057B"
+      "pe_ratio": 7.89,
+      "price": 39.45,
+      "change": 0.3,
+      "change_pct": 0.77,
+      "volume": 1170.0,
+      "value": 46332.0,
+      "market_cap": "1.065B"
     },
     {
       "symbol": "TBL",
@@ -350,8 +350,8 @@
       "price": 26.22,
       "change": 0.22,
       "change_pct": 0.85,
-      "volume": 13.0,
-      "value": 364.0,
+      "volume": 834.0,
+      "value": 21867.48,
       "market_cap": "2.742B"
     }
   ]
