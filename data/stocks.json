@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T00:42:27.119505+00:00",
+  "updated_at": "2026-12-11T03:09:52.993115+00:00",
   "bsi": 3.0,
   "stocks": [
     {
@@ -42,8 +42,8 @@
       "price": 54.06,
       "change": -1.08,
       "change_pct": -1.96,
-      "volume": 813.0,
-      "value": 43983.3,
+      "volume": 2200.0,
+      "value": 119027.33,
       "market_cap": "3.244B"
     },
     {
@@ -53,8 +53,8 @@
       "price": 24.84,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 9525.0,
-      "value": 236982.0,
+      "volume": 3020.0,
+      "value": 75047.0,
       "market_cap": "12.127B"
     },
     {
@@ -119,8 +119,8 @@
       "price": 50.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 3689.0,
-      "value": 179488.3,
+      "volume": 1624.0,
+      "value": 81200.0,
       "market_cap": "4.571B"
     },
     {
@@ -130,8 +130,8 @@
       "price": 34.65,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 155.0,
-      "value": 5358.35,
+      "volume": 114.0,
+      "value": 3931.86,
       "market_cap": "3.812B"
     },
     {
@@ -163,173 +163,8 @@
       "price": 67.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 502.0,
-      "value": 32671.83,
-      "market_cap": "10.720B"
-    },
-    {
-      "symbol": "BBPL",
-      "name": "BHUTAN BOARD PRODUCTS LTD.",
-      "pe_ratio": "N/A",
-      "price": 11.2,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 57.0,
-      "value": 638.4,
-      "market_cap": "235.203M"
-    },
-    {
-      "symbol": "BCCL",
-      "name": "BHUTAN CARBIDE & CHEMICALS LTD.",
-      "pe_ratio": 146.91,
-      "price": 119.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 35.0,
-      "value": 4170.25,
-      "market_cap": "1.190B"
-    },
-    {
-      "symbol": "BFAL",
-      "name": "BHUTAN FERRO ALLOYS LTD.",
-      "pe_ratio": "N/A",
-      "price": 94.72,
-      "change": -3.37,
-      "change_pct": -3.44,
-      "volume": 9.0,
-      "value": 1015.2,
-      "market_cap": "1.421B"
-    },
-    {
-      "symbol": "BIL",
-      "name": "BHUTAN INSURANCE LTD.",
-      "pe_ratio": "N/A",
-      "price": 54.06,
-      "change": -1.08,
-      "change_pct": -1.96,
-      "volume": 813.0,
-      "value": 43983.3,
-      "market_cap": "3.244B"
-    },
-    {
-      "symbol": "BNBL",
-      "name": "BHUTAN NATIONAL BANK LTD.",
-      "pe_ratio": 30.67,
-      "price": 24.84,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 9525.0,
-      "value": 236982.0,
-      "market_cap": "12.127B"
-    },
-    {
-      "symbol": "BPCL",
-      "name": "BHUTAN POLYMERS COMPANY LTD.",
-      "pe_ratio": 15.21,
-      "price": 40.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 10.0,
-      "value": 400.0,
-      "market_cap": "99.734M"
-    },
-    {
-      "symbol": "BTCL",
-      "name": "BHUTAN TOURISM CORPORATION LTD.",
-      "pe_ratio": 34.67,
-      "price": 548.09,
-      "change": -1.91,
-      "change_pct": -0.35,
-      "volume": 25.0,
-      "value": 13750.0,
-      "market_cap": "1.148B"
-    },
-    {
-      "symbol": "DFAL",
-      "name": "DRUK FERRO ALLOYS LIMITED",
-      "pe_ratio": 53.86,
-      "price": 51.71,
-      "change": -2.22,
-      "change_pct": -4.12,
-      "volume": 1700.0,
-      "value": 88094.0,
-      "market_cap": "1.409B"
-    },
-    {
-      "symbol": "DPL",
-      "name": "DUNGSAM POLYMERS LIMITED",
-      "pe_ratio": 17.46,
-      "price": 11.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 100.0,
-      "value": 1100.0,
-      "market_cap": "167.996M"
-    },
-    {
-      "symbol": "DPNB",
-      "name": "DRUK PNB BANK LTD.",
-      "pe_ratio": 27.08,
-      "price": 24.91,
-      "change": 0.03,
-      "change_pct": 0.12,
-      "volume": 66.0,
-      "value": 1650.66,
-      "market_cap": "4.883B"
-    },
-    {
-      "symbol": "DWAL",
-      "name": "DRUK WANG ALLOYS LTD.",
-      "pe_ratio": 14.88,
-      "price": 50.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 3689.0,
-      "value": 179488.3,
-      "market_cap": "4.571B"
-    },
-    {
-      "symbol": "GICB",
-      "name": "GIC BHUTAN REINSURANCE CO. LTD.",
-      "pe_ratio": 10.31,
-      "price": 34.65,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 155.0,
-      "value": 5358.35,
-      "market_cap": "3.812B"
-    },
-    {
-      "symbol": "KCL",
-      "name": "KUENSEL CORPORATION LTD.",
-      "pe_ratio": 26.56,
-      "price": 25.5,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 10.0,
-      "value": 255.0,
-      "market_cap": "127.500M"
-    },
-    {
-      "symbol": "PCAL",
-      "name": "PENDEN CEMENT AUTHORITY LTD.",
-      "pe_ratio": 80.23,
-      "price": 24.07,
-      "change": -0.42,
-      "change_pct": -1.71,
-      "volume": 647.0,
-      "value": 14881.0,
-      "market_cap": "1.440B"
-    },
-    {
-      "symbol": "RICB",
-      "name": "ROYAL INSURANCE CORPORATION OF BHUTAN LTD.",
-      "pe_ratio": 38.95,
-      "price": 67.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 502.0,
-      "value": 32671.83,
+      "volume": 501.0,
+      "value": 32721.56,
       "market_cap": "10.720B"
     },
     {
