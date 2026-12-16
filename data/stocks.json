@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T07:28:35.553397+00:00",
+  "updated_at": "2026-12-16T04:42:32.023968+00:00",
   "bsi": 3.0,
   "stocks": [
     {
@@ -9,8 +9,8 @@
       "price": 11.2,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 57.0,
-      "value": 638.4,
+      "volume": 68.0,
+      "value": 761.6,
       "market_cap": "235.203M"
     },
     {
@@ -49,13 +49,13 @@
     {
       "symbol": "BNBL",
       "name": "BHUTAN NATIONAL BANK LTD.",
-      "pe_ratio": 30.69,
-      "price": 24.86,
-      "change": 0.02,
-      "change_pct": 0.08,
-      "volume": 14433.0,
-      "value": 357036.34,
-      "market_cap": "12.137B"
+      "pe_ratio": 30.25,
+      "price": 24.5,
+      "change": -0.17,
+      "change_pct": -0.69,
+      "volume": 24098.0,
+      "value": 590401.0,
+      "market_cap": "11.961B"
     },
     {
       "symbol": "BPCL",
@@ -75,8 +75,8 @@
       "price": 548.09,
       "change": -1.91,
       "change_pct": -0.35,
-      "volume": 10.0,
-      "value": 5480.9,
+      "volume": 71.0,
+      "value": 39050.0,
       "market_cap": "1.148B"
     },
     {
@@ -97,8 +97,8 @@
       "price": 11.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 50.0,
-      "value": 525.0,
+      "volume": 20.0,
+      "value": 210.0,
       "market_cap": "167.996M"
     },
     {
@@ -108,8 +108,8 @@
       "price": 24.91,
       "change": 0.03,
       "change_pct": 0.12,
-      "volume": 24.0,
-      "value": 612.0,
+      "volume": 862.0,
+      "value": 21550.0,
       "market_cap": "4.883B"
     },
     {
@@ -130,8 +130,8 @@
       "price": 34.65,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 70.0,
-      "value": 2419.9,
+      "volume": 195.0,
+      "value": 6725.55,
       "market_cap": "3.812B"
     },
     {
@@ -174,8 +174,8 @@
       "price": 39.45,
       "change": 0.3,
       "change_pct": 0.77,
-      "volume": 481.0,
-      "value": 20679.79,
+      "volume": 586.0,
+      "value": 24363.54,
       "market_cap": "1.065B"
     },
     {
