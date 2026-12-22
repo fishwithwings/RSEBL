@@ -8,14 +8,16 @@ Saves results to:
 """
 
 import json
+import math
 import os
 import re
 from datetime import datetime, timezone
 
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+from playwright.sync_api import Error as PlaywrightError, TimeoutError as PlaywrightTimeout, sync_playwright
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 BASE_URL = "https://rsebl.org.bt"
+SERVICES_URL = "https://www.services.rsebl.org.bt/agm"
 
 KNOWN_SYMBOLS = [
     "BNBL", "RICB", "GICB", "BIL", "TBL", "BFAL", "BCCL",
@@ -26,14 +28,25 @@ KNOWN_SYMBOLS = [
 
 # ─── Helpers ─────────────────────────────────────────────────────────────────
 
-def parse_number(text):
-    if not text:
+def parse_number(value):
+    """Return a number, or None for blanks and placeholders such as "N/A"."""
+    if value is None:
         return None
-    clean = text.replace(",", "").replace("Nu.", "").replace("%", "").strip()
+    clean = str(value).replace(",", "").replace("Nu.", "").replace("%", "").strip()
     try:
-        return float(clean)
+        number = float(clean)
     except ValueError:
-        return text.strip()
+        return None
+    return round(number, 2) if math.isfinite(number) else None
+
+
+def page_json(page, path, url_part, timeout=30000):
+    """Open a page and return the JSON it loads from a URL containing url_part."""
+    with page.expect_response(
+        lambda r: url_part in r.url and r.status == 200, timeout=timeout
+    ) as info:
+        page.goto(f"{BASE_URL}{path}", wait_until="domcontentloaded", timeout=timeout)
+    return info.value.json()
 
 
 def deduplicate_daily(entries):
@@ -50,77 +63,52 @@ def deduplicate_daily(entries):
     return [{"date": k, "close": v} for k, v in sorted(daily.items())]
 
 
-# ─── Stocks (screener table) ──────────────────────────────────────────────────
-
-def wait_for_table(page, timeout=15000):
-    page.wait_for_selector("table tbody tr td", timeout=timeout)
-
+# ─── Stocks (screener page) ───────────────────────────────────────────────────
 
 def scrape_stocks(page):
-    stocks = []
-    page.goto(f"{BASE_URL}/screener", wait_until="domcontentloaded", timeout=30000)
-    try:
-        wait_for_table(page)
-    except PlaywrightTimeout:
-        print("WARNING: Timed out waiting for screener table.")
-        return stocks
+    """Every listed share, from the data the screener page is sent.
 
-    while True:
-        rows = page.query_selector_all("table tbody tr")
-        for row in rows:
-            cells = row.query_selector_all("td")
-            texts = [c.inner_text().strip() for c in cells]
-            if len(texts) < 5 or not texts[0]:
-                continue
-            stocks.append({
-                "symbol":     texts[0] if len(texts) > 0 else None,
-                "name":       texts[1] if len(texts) > 1 else None,
-                "pe_ratio":   parse_number(texts[2]) if len(texts) > 2 else None,
-                "price":      parse_number(texts[3]) if len(texts) > 3 else None,
-                "change":     parse_number(texts[4]) if len(texts) > 4 else None,
-                "change_pct": parse_number(texts[5]) if len(texts) > 5 else None,
-                "volume":     parse_number(texts[6]) if len(texts) > 6 else None,
-                "value":      parse_number(texts[7]) if len(texts) > 7 else None,
-                "market_cap": parse_number(texts[8]) if len(texts) > 8 else None,
-            })
+    The visible table is not reliable to read: it is redrawn while the page
+    loads and shows 15 rows at a time, which used to save an empty list on some
+    days and the first page twice on others.
+    """
+    response = page.goto(f"{BASE_URL}/screener", wait_until="domcontentloaded", timeout=30000)
+    return parse_rsc_stocks(response.text())
 
-        next_btn = page.query_selector(
-            "button[aria-label='Next page'], a[aria-label='Next'], button:has-text('Next')"
-        )
-        if next_btn and next_btn.is_enabled():
-            next_btn.click()
-            try:
-                page.wait_for_load_state("networkidle", timeout=8000)
-                wait_for_table(page, timeout=8000)
-            except PlaywrightTimeout:
-                break
-        else:
-            break
 
-    return stocks
+def parse_rsc_stocks(html):
+    stocks = {}
+    for item in rsc_objects(html):
+        symbol = item.get("symbol")
+        if not isinstance(symbol, str) or "regularMarketPrice" not in item or "marketCap" not in item:
+            continue
+        price = parse_number(item["regularMarketPrice"])
+        eps = parse_number(item.get("trailingEps"))
+        stocks[symbol] = {
+            "symbol":     symbol,
+            "name":       item.get("shortName"),
+            # Shown as N/A by the exchange when there are no earnings.
+            "pe_ratio":   round(price / eps, 2) if price and eps else None,
+            "price":      price,
+            "change":     parse_number(item.get("regularMarketChange")),
+            "change_pct": parse_number(item.get("regularMarketChangePercent")),
+            "volume":     parse_number(item.get("lastTradedVol")),
+            "value":      parse_number(item.get("lastTradedVal")),
+            "market_cap": parse_number(item["marketCap"]),
+        }
+    return [stocks[symbol] for symbol in sorted(stocks)]
 
 
 # ─── BSI index ────────────────────────────────────────────────────────────────
 
 def scrape_bsi(page):
-    page.goto(BASE_URL, wait_until="domcontentloaded", timeout=30000)
+    """The index value the exchange's own /bsi page loads."""
     try:
-        page.wait_for_selector("body", timeout=10000)
-    except PlaywrightTimeout:
+        data = page_json(page, "/bsi", "/api/v2/bsi")
+        return parse_number(data[0]["index"])
+    except (PlaywrightError, ValueError, KeyError, IndexError, TypeError) as e:
+        print(f"WARNING: Could not read the BSI: {e}")
         return None
-
-    content = page.content()
-    match = re.search(r"BSI[^\d]*?([\d,]+\.?\d*)", content)
-    if match:
-        return parse_number(match.group(1))
-
-    el = page.query_selector("*:has-text('BSI')")
-    if el:
-        nums = re.findall(r"[\d,]+\.?\d*", el.inner_text())
-        if nums:
-            return parse_number(nums[0])
-
-    return None
 
 
 # ─── Historical prices ────────────────────────────────────────────────────────
@@ -200,8 +188,8 @@ def scrape_history(page):
     return histories
 
 
-def parse_rsc_history(html):
-    """Read complete RSC JSON records and associate histories by their own symbol.
+def rsc_objects(html):
+    """Yield every JSON object in the data a Next.js page embeds in its HTML.
 
     History arrays can exceed 400 KB. Never truncate them or infer ownership
     from a nearby symbol: both can silently drop or misattribute price data.
@@ -217,103 +205,88 @@ def parse_rsc_history(html):
             continue
     full_rsc = "".join(chunks)
     print(f"  RSC payload: {len(full_rsc):,} chars")
-    histories = {}
 
-    def visit(value):
+    def walk(value):
         if isinstance(value, dict):
-            symbol = value.get("symbol") or value.get("script") or value.get("ticker")
-            entries = value.get("history")
-            if isinstance(symbol, str) and isinstance(entries, list):
-                valid = [entry for entry in entries if isinstance(entry, dict)]
-                daily = deduplicate_daily(valid)
-                if daily and len(daily) > len(histories.get(symbol, [])):
-                    histories[symbol] = daily
-            for child in value.values():
-                if isinstance(child, (dict, list)):
-                    visit(child)
-        elif isinstance(value, list):
-            for child in value:
-                if isinstance(child, (dict, list)):
-                    visit(child)
+            yield value
+            value = value.values()
+        elif not isinstance(value, list):
+            return
+        for child in value:
+            if isinstance(child, (dict, list)):
+                yield from walk(child)
 
     # Flight JSON records are newline-delimited hexadecimal IDs followed by a
     # colon. Other record types (module metadata, text, etc.) are ignored.
     for match in re.finditer(r"^[0-9a-fA-F]+:(.*)$", full_rsc, re.MULTILINE):
         try:
-            visit(json.loads(match.group(1)))
+            yield from walk(json.loads(match.group(1)))
         except (json.JSONDecodeError, RecursionError):
             continue
+
+
+def parse_rsc_history(html):
+    """Associate each complete history with the symbol in its own record."""
+    histories = {}
+    for item in rsc_objects(html):
+        symbol = item.get("symbol") or item.get("script") or item.get("ticker")
+        entries = item.get("history")
+        if isinstance(symbol, str) and isinstance(entries, list):
+            daily = deduplicate_daily([entry for entry in entries if isinstance(entry, dict)])
+            if daily and len(daily) > len(histories.get(symbol, [])):
+                histories[symbol] = daily
     for symbol, daily in histories.items():
         print(f"    {symbol}: {len(daily)} days (RSC)")
+    return histories
+
+
+def scrape_missing_histories(page, symbols):
+    """Histories for shares the homepage leaves out, from each share's own page."""
+    histories = {}
+    for symbol in symbols:
+        try:
+            points = page_json(page, f"/stocks/{symbol}", f"/fetch-price-movement/{symbol}")
+            daily = deduplicate_daily([
+                {"date": datetime.fromtimestamp(ms / 1000, timezone.utc).isoformat(), "close": close}
+                for ms, close in points
+            ])
+        except (PlaywrightError, ValueError, TypeError) as e:
+            print(f"WARNING: No history for {symbol}: {e}")
+            continue
+        if daily:
+            histories[symbol] = daily
+            print(f"    {symbol}: {len(daily)} days (share page)")
     return histories
 
 
 # ─── News & Announcements ─────────────────────────────────────────────────────
 
 def scrape_news(page):
-    news = []
-
-    page.goto(f"{BASE_URL}/news-and-announcements", wait_until="domcontentloaded", timeout=30000)
+    """Announcements from the feed the exchange's news page loads, newest first."""
     try:
-        page.wait_for_selector("body", timeout=10000)
-        # Wait a bit for dynamic content
-        page.wait_for_timeout(2000)
-    except PlaywrightTimeout:
-        pass
-
-    # Try common article/news selectors
-    selectors = [
-        "article",
-        "[class*='news']",
-        "[class*='announcement']",
-        "[class*='Notice']",
-        "[class*='card']",
-        "li a",
-        "ul li",
-    ]
-
-    seen = set()
-    for sel in selectors:
-        items = page.query_selector_all(sel)
-        for item in items[:30]:
-            # Get title from heading or link text
-            title_el = item.query_selector("h1, h2, h3, h4, h5, a")
-            date_el = item.query_selector("time, [class*='date'], [class*='time'], [class*='Date']")
-            link_el = item.query_selector("a")
-
-            title = (title_el.inner_text().strip() if title_el else item.inner_text().strip()[:150])
-            date_raw = None
-            if date_el:
-                date_raw = date_el.get_attribute("datetime") or date_el.inner_text().strip()
-
-            href = link_el.get_attribute("href") if link_el else None
-            url = None
-            if href:
-                url = (BASE_URL + href) if href.startswith("/") else href
-
-            title = title.strip()
-            if title and len(title) > 5 and title not in seen:
-                seen.add(title)
-                news.append({"title": title, "date": date_raw, "url": url})
-
-        if len(news) >= 5:
-            break
-
-    # Fallback: grab all visible links on the page
-    if not news:
-        links = page.query_selector_all("a[href]")
-        for link in links[:50]:
-            text = link.inner_text().strip()
-            href = link.get_attribute("href") or ""
-            if len(text) > 10 and text not in seen and not href.startswith("http"):
-                seen.add(text)
-                url = BASE_URL + href if href.startswith("/") else href
-                news.append({"title": text, "date": None, "url": url})
-
+        items = page_json(page, "/news-and-announcements", "/api/fetch-news")
+        news = [{
+            "title": item["title"].strip(),
+            "date": item.get("created_at"),
+            "url": f"{SERVICES_URL}/storage/{item['file_path']}" if item.get("file_path")
+                   else f"{BASE_URL}/news-and-announcements",
+        } for item in items if (item.get("title") or "").strip()]
+    except (PlaywrightError, ValueError, KeyError, AttributeError, TypeError) as e:
+        print(f"WARNING: Could not read announcements: {e}")
+        return []
+    news.sort(key=lambda item: item["date"] or "", reverse=True)
     return news[:40]
 
 
 # ─── Save helpers ─────────────────────────────────────────────────────────────
+
+def load_json(filename):
+    try:
+        with open(os.path.join(DATA_DIR, filename), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
 
 def save_json(filename, data):
     os.makedirs(DATA_DIR, exist_ok=True)
@@ -347,6 +320,15 @@ def main():
         histories = scrape_history(page)
         print(f"  Got history for {len(histories)} stocks")
 
+        missing = [s["symbol"] for s in stocks if s["symbol"] not in histories]
+        if histories and missing:
+            histories.update(scrape_missing_histories(page, missing))
+            # Keep yesterday's chart for a share whose page did not load today.
+            previous = load_json("history.json").get("history", {})
+            for symbol in missing:
+                if symbol not in histories and symbol in previous:
+                    histories[symbol] = previous[symbol]
+
         print("Scraping news & announcements...")
         news = scrape_news(page)
         print(f"  Found {len(news)} items")
@@ -355,6 +337,13 @@ def main():
 
     if not histories:
         raise RuntimeError("No stock histories extracted; refusing to overwrite market data.")
+
+    if not stocks:
+        raise RuntimeError("No securities found; refusing to overwrite market data.")
+
+    # A page that did not load must not blank or falsify what visitors see.
+    if not news:
+        news = load_json("news.json").get("news", [])
 
     save_json("stocks.json", {
         "updated_at": timestamp,

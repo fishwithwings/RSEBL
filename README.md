@@ -15,7 +15,7 @@ Live dashboard for securities listed on the Royal Securities Exchange of Bhutan.
 ## How it works
 
 ```
-GitHub Actions (cron: weekdays 10:00 UTC / 3:30 PM Bhutan time)
+GitHub Actions (cron: weekdays 10:23 UTC / 4:23 PM Bhutan time)
   └── scraper/scrape.py  (Playwright headless browser)
       └── data/stocks.json
       └── data/news.json
