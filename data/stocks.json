@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-21T19:44:05.458692+00:00",
-  "bsi": 3.0,
+  "updated_at": "2026-12-22T11:13:29.120939+00:00",
+  "bsi": 1257.09,
   "stocks": [
     {
       "symbol": "BBPL",
       "name": "BHUTAN BOARD PRODUCTS LTD.",
-      "pe_ratio": "N/A",
+      "pe_ratio": null,
       "price": 11.2,
       "change": 0.0,
       "change_pct": 0.0,
       "volume": 68.0,
       "value": 761.6,
-      "market_cap": "235.203M"
+      "market_cap": 235202744.0
     },
     {
       "symbol": "BCCL",
@@ -22,40 +22,40 @@
       "change_pct": 0.0,
       "volume": 35.0,
       "value": 4170.25,
-      "market_cap": "1.190B"
+      "market_cap": 1190000000.0
     },
     {
       "symbol": "BFAL",
       "name": "BHUTAN FERRO ALLOYS LTD.",
-      "pe_ratio": "N/A",
+      "pe_ratio": null,
       "price": 94.72,
       "change": -3.37,
       "change_pct": -3.44,
       "volume": 9.0,
       "value": 1015.2,
-      "market_cap": "1.421B"
+      "market_cap": 1420800000.0
     },
     {
       "symbol": "BIL",
       "name": "BHUTAN INSURANCE LTD.",
-      "pe_ratio": "N/A",
-      "price": 54.06,
-      "change": -1.08,
-      "change_pct": -1.96,
-      "volume": 200.0,
-      "value": 11101.33,
-      "market_cap": "3.244B"
+      "pe_ratio": null,
+      "price": 56.76,
+      "change": 1.72,
+      "change_pct": 3.12,
+      "volume": 4528.0,
+      "value": 257054.56,
+      "market_cap": 3405600000.0
     },
     {
       "symbol": "BNBL",
       "name": "BHUTAN NATIONAL BANK LTD.",
-      "pe_ratio": 30.23,
-      "price": 24.49,
-      "change": -0.01,
-      "change_pct": -0.04,
-      "volume": 368.0,
-      "value": 8905.6,
-      "market_cap": "11.956B"
+      "pe_ratio": 30.19,
+      "price": 24.45,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 83919.0,
+      "value": 2051819.55,
+      "market_cap": 11936960540.25
     },
     {
       "symbol": "BPCL",
@@ -64,9 +64,9 @@
       "price": 40.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 10.0,
-      "value": 400.0,
-      "market_cap": "99.734M"
+      "volume": 3.0,
+      "value": 120.0,
+      "market_cap": 99733600.0
     },
     {
       "symbol": "BTCL",
@@ -77,7 +77,7 @@
       "change_pct": -0.35,
       "volume": 18.0,
       "value": 9865.62,
-      "market_cap": "1.148B"
+      "market_cap": 1147700460.0
     },
     {
       "symbol": "DFAL",
@@ -88,7 +88,7 @@
       "change_pct": -3.31,
       "volume": 309.0,
       "value": 17613.0,
-      "market_cap": "1.362B"
+      "market_cap": 1361947650.0
     },
     {
       "symbol": "DPL",
@@ -97,9 +97,9 @@
       "price": 11.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 100.0,
-      "value": 1050.0,
-      "market_cap": "167.996M"
+      "volume": 23.0,
+      "value": 241.5,
+      "market_cap": 167995850.0
     },
     {
       "symbol": "DPNB",
@@ -108,9 +108,9 @@
       "price": 24.91,
       "change": 0.03,
       "change_pct": 0.12,
-      "volume": 10.0,
-      "value": 255.0,
-      "market_cap": "4.883B"
+      "volume": 3021.0,
+      "value": 75417.89,
+      "market_cap": 4882616797.19
     },
     {
       "symbol": "DWAL",
@@ -121,7 +121,7 @@
       "change_pct": 0.0,
       "volume": 319.0,
       "value": 15902.15,
-      "market_cap": "4.571B"
+      "market_cap": 4571379000.0
     },
     {
       "symbol": "GICB",
@@ -130,9 +130,9 @@
       "price": 34.65,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 313.0,
-      "value": 10900.23,
-      "market_cap": "3.812B"
+      "volume": 212.0,
+      "value": 7345.8,
+      "market_cap": 3811500000.0
     },
     {
       "symbol": "KCL",
@@ -143,7 +143,7 @@
       "change_pct": 0.0,
       "volume": 10.0,
       "value": 255.0,
-      "market_cap": "127.500M"
+      "market_cap": 127500000.0
     },
     {
       "symbol": "PCAL",
@@ -154,7 +154,7 @@
       "change_pct": -1.71,
       "volume": 20.0,
       "value": 480.0,
-      "market_cap": "1.440B"
+      "market_cap": 1440352771.55
     },
     {
       "symbol": "RICB",
@@ -163,174 +163,9 @@
       "price": 67.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 65.0,
-      "value": 4225.0,
-      "market_cap": "10.720B"
-    },
-    {
-      "symbol": "BBPL",
-      "name": "BHUTAN BOARD PRODUCTS LTD.",
-      "pe_ratio": "N/A",
-      "price": 11.2,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 68.0,
-      "value": 761.6,
-      "market_cap": "235.203M"
-    },
-    {
-      "symbol": "BCCL",
-      "name": "BHUTAN CARBIDE & CHEMICALS LTD.",
-      "pe_ratio": 146.91,
-      "price": 119.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 35.0,
-      "value": 4170.25,
-      "market_cap": "1.190B"
-    },
-    {
-      "symbol": "BFAL",
-      "name": "BHUTAN FERRO ALLOYS LTD.",
-      "pe_ratio": "N/A",
-      "price": 94.72,
-      "change": -3.37,
-      "change_pct": -3.44,
-      "volume": 9.0,
-      "value": 1015.2,
-      "market_cap": "1.421B"
-    },
-    {
-      "symbol": "BIL",
-      "name": "BHUTAN INSURANCE LTD.",
-      "pe_ratio": "N/A",
-      "price": 54.06,
-      "change": -1.08,
-      "change_pct": -1.96,
-      "volume": 200.0,
-      "value": 11101.33,
-      "market_cap": "3.244B"
-    },
-    {
-      "symbol": "BNBL",
-      "name": "BHUTAN NATIONAL BANK LTD.",
-      "pe_ratio": 30.23,
-      "price": 24.49,
-      "change": -0.01,
-      "change_pct": -0.04,
-      "volume": 368.0,
-      "value": 8905.6,
-      "market_cap": "11.956B"
-    },
-    {
-      "symbol": "BPCL",
-      "name": "BHUTAN POLYMERS COMPANY LTD.",
-      "pe_ratio": 15.21,
-      "price": 40.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 10.0,
-      "value": 400.0,
-      "market_cap": "99.734M"
-    },
-    {
-      "symbol": "BTCL",
-      "name": "BHUTAN TOURISM CORPORATION LTD.",
-      "pe_ratio": 34.67,
-      "price": 548.09,
-      "change": -1.91,
-      "change_pct": -0.35,
-      "volume": 18.0,
-      "value": 9865.62,
-      "market_cap": "1.148B"
-    },
-    {
-      "symbol": "DFAL",
-      "name": "DRUK FERRO ALLOYS LIMITED",
-      "pe_ratio": 52.08,
-      "price": 50.0,
-      "change": -1.71,
-      "change_pct": -3.31,
-      "volume": 309.0,
-      "value": 17613.0,
-      "market_cap": "1.362B"
-    },
-    {
-      "symbol": "DPL",
-      "name": "DUNGSAM POLYMERS LIMITED",
-      "pe_ratio": 17.46,
-      "price": 11.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 100.0,
-      "value": 1050.0,
-      "market_cap": "167.996M"
-    },
-    {
-      "symbol": "DPNB",
-      "name": "DRUK PNB BANK LTD.",
-      "pe_ratio": 27.08,
-      "price": 24.91,
-      "change": 0.03,
-      "change_pct": 0.12,
-      "volume": 10.0,
-      "value": 255.0,
-      "market_cap": "4.883B"
-    },
-    {
-      "symbol": "DWAL",
-      "name": "DRUK WANG ALLOYS LTD.",
-      "pe_ratio": 14.88,
-      "price": 50.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 319.0,
-      "value": 15902.15,
-      "market_cap": "4.571B"
-    },
-    {
-      "symbol": "GICB",
-      "name": "GIC BHUTAN REINSURANCE CO. LTD.",
-      "pe_ratio": 10.31,
-      "price": 34.65,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 313.0,
-      "value": 10900.23,
-      "market_cap": "3.812B"
-    },
-    {
-      "symbol": "KCL",
-      "name": "KUENSEL CORPORATION LTD.",
-      "pe_ratio": 26.56,
-      "price": 25.5,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 10.0,
-      "value": 255.0,
-      "market_cap": "127.500M"
-    },
-    {
-      "symbol": "PCAL",
-      "name": "PENDEN CEMENT AUTHORITY LTD.",
-      "pe_ratio": 80.23,
-      "price": 24.07,
-      "change": -0.42,
-      "change_pct": -1.71,
-      "volume": 20.0,
-      "value": 480.0,
-      "market_cap": "1.440B"
-    },
-    {
-      "symbol": "RICB",
-      "name": "ROYAL INSURANCE CORPORATION OF BHUTAN LTD.",
-      "pe_ratio": 38.95,
-      "price": 67.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 65.0,
-      "value": 4225.0,
-      "market_cap": "10.720B"
+      "volume": 263.0,
+      "value": 17259.38,
+      "market_cap": 10720354162.0
     },
     {
       "symbol": "STCB",
@@ -339,9 +174,9 @@
       "price": 39.45,
       "change": 0.3,
       "change_pct": 0.77,
-      "volume": 468.0,
-      "value": 18462.6,
-      "market_cap": "1.065B"
+      "volume": 1088.0,
+      "value": 41860.8,
+      "market_cap": 1065160927.65
     },
     {
       "symbol": "TBL",
@@ -350,9 +185,9 @@
       "price": 26.22,
       "change": 0.22,
       "change_pct": 0.85,
-      "volume": 310.0,
-      "value": 8128.2,
-      "market_cap": "2.742B"
+      "volume": 20.0,
+      "value": 550.0,
+      "market_cap": 2742332599.68
     }
   ]
 }
