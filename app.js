@@ -10,14 +10,15 @@ let priceChart = null;
 let activeRangeMonths = 6;
 
 // ─── Sector mapping ───────────────────────────────────────────────────────────
+// Sectors as listed by the exchange on rsebl.org.bt.
 const SECTORS = {
-  BNBL: "Banking", TBL: "Banking", DPNBL: "Banking", BODB: "Banking",
+  BNBL: "Banking", TBL: "Banking", DPNB: "Banking",
   RICB: "Insurance", BIL: "Insurance", GICB: "Insurance",
-  BFAL: "Manufacturing", DWAL: "Manufacturing", BCCL: "Manufacturing", BFSL: "Manufacturing",
-  BTCL: "Tourism", STCBL: "Tourism",
-  BPCL: "Distribution", KCL: "Distribution",
-  BBPL: "Publishing",
-  BSRM: "Trading", JMCL: "Trading",
+  BBPL: "Manufacturing", BCCL: "Manufacturing", BFAL: "Manufacturing", BPCL: "Manufacturing",
+  DFAL: "Manufacturing", DPL: "Manufacturing", DWAL: "Manufacturing", PCAL: "Manufacturing",
+  BTCL: "Tourism",
+  STCB: "Distribution",
+  KCL: "Publishing",
 };
 
 function getSector(symbol) {
@@ -33,6 +34,12 @@ async function loadData() {
       fetch("data/history.json"),
     ]);
 
+    // Before the table, which marks the rows that have a price chart.
+    if (historyRes.ok) {
+      const data = await historyRes.json();
+      allHistory = data.history || {};
+    }
+
     if (stocksRes.ok) {
       const data = await stocksRes.json();
       allStocks = (data.stocks || []).filter(s => s.symbol);
@@ -42,11 +49,6 @@ async function loadData() {
       renderStocksTable();
     } else {
       showTableError("Could not load market data.");
-    }
-
-    if (historyRes.ok) {
-      const data = await historyRes.json();
-      allHistory = data.history || {};
     }
 
     if (newsRes.ok) {
@@ -359,9 +361,10 @@ function renderNews(newsItems) {
   }
 
   container.innerHTML = newsItems.map(item => {
-    const titleHtml = item.url
-      ? `<a href="${item.url}" target="_blank" rel="noopener">${item.title}</a>`
-      : item.title;
+    const title = escapeHtml(item.title);
+    const titleHtml = /^https:\/\//.test(item.url || "")
+      ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${title}</a>`
+      : title;
     const dateHtml = item.date
       ? `<span class="news-meta">${formatDate(item.date)}</span>`
       : "";
@@ -375,6 +378,12 @@ function renderNews(newsItems) {
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
+function escapeHtml(text) {
+  return String(text ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+}
+
 function formatNum(n, decimals = 2) {
   if (n == null || isNaN(n)) return "—";
   return Number(n).toLocaleString("en-IN", {
