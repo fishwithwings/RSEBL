@@ -2,9 +2,18 @@ name: Daily RSEBL Scrape
 
 on:
   schedule:
-    # Runs at 10:00 UTC (3:30 PM Bhutan time, after market close)
-    - cron: "0 10 * * 1-5"
+    # Runs around 10:23 UTC (3:53 PM Bhutan time, after market close).
+    # Off the busy top of the hour: GitHub was starting the :00 run 9-21 hours
+    # late. A Claude scheduled task also starts this workflow on weekdays
+    # (workflow_dispatch) as a backup, because GitHub timers are best effort.
+    - cron: "23 10 * * 1-5"
   workflow_dispatch: # Allow manual trigger from GitHub Actions tab
+
+# The timer and the backup start can overlap; run them one after the other so
+# two pushes of the same data never collide.
+concurrency:
+  group: rsebl-scrape
+  cancel-in-progress: false
 
 permissions:
   contents: write
