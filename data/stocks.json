@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T17:37:58.393796+00:00",
-  "bsi": 1257.09,
+  "updated_at": "2026-12-23T17:31:35.193145+00:00",
+  "bsi": 1257.73,
   "stocks": [
     {
       "symbol": "BBPL",
@@ -16,13 +16,13 @@
     {
       "symbol": "BCCL",
       "name": "BHUTAN CARBIDE & CHEMICALS LTD.",
-      "pe_ratio": 146.91,
-      "price": 119.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 35.0,
-      "value": 4170.25,
-      "market_cap": 1190000000.0
+      "pe_ratio": 154.32,
+      "price": 125.0,
+      "change": 6.0,
+      "change_pct": 5.04,
+      "volume": 420.0,
+      "value": 52500.0,
+      "market_cap": 1250000000.0
     },
     {
       "symbol": "BFAL",
@@ -42,8 +42,8 @@
       "price": 56.76,
       "change": 1.72,
       "change_pct": 3.12,
-      "volume": 4528.0,
-      "value": 257054.56,
+      "volume": 274.0,
+      "value": 16257.33,
       "market_cap": 3405600000.0
     },
     {
@@ -53,8 +53,8 @@
       "price": 24.45,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 83919.0,
-      "value": 2051819.55,
+      "volume": 17250.0,
+      "value": 421762.5,
       "market_cap": 11936960540.25
     },
     {
@@ -108,8 +108,8 @@
       "price": 24.91,
       "change": 0.03,
       "change_pct": 0.12,
-      "volume": 3021.0,
-      "value": 75417.89,
+      "volume": 100.0,
+      "value": 2491.0,
       "market_cap": 4882616797.19
     },
     {
@@ -130,8 +130,8 @@
       "price": 34.65,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 212.0,
-      "value": 7345.8,
+      "volume": 20.0,
+      "value": 700.0,
       "market_cap": 3811500000.0
     },
     {
@@ -152,8 +152,8 @@
       "price": 24.07,
       "change": -0.42,
       "change_pct": -1.71,
-      "volume": 20.0,
-      "value": 480.0,
+      "volume": 750.0,
+      "value": 16875.0,
       "market_cap": 1440352771.55
     },
     {
@@ -170,13 +170,13 @@
     {
       "symbol": "STCB",
       "name": "STATE TRADING CORPORATION OF BHUTAN LTD.",
-      "pe_ratio": 7.89,
-      "price": 39.45,
-      "change": 0.3,
-      "change_pct": 0.77,
-      "volume": 1088.0,
-      "value": 41860.8,
-      "market_cap": 1065160927.65
+      "pe_ratio": 7.63,
+      "price": 38.17,
+      "change": -1.83,
+      "change_pct": -4.58,
+      "volume": 8293.0,
+      "value": 315134.0,
+      "market_cap": 1030600573.09
     },
     {
       "symbol": "TBL",
