@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T17:31:35.193145+00:00",
+  "updated_at": "2026-12-24T17:23:22.913567+00:00",
   "bsi": 1257.73,
   "stocks": [
     {
@@ -42,8 +42,8 @@
       "price": 56.76,
       "change": 1.72,
       "change_pct": 3.12,
-      "volume": 274.0,
-      "value": 16257.33,
+      "volume": 36.0,
+      "value": 2124.0,
       "market_cap": 3405600000.0
     },
     {
@@ -53,8 +53,8 @@
       "price": 24.45,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 17250.0,
-      "value": 421762.5,
+      "volume": 26774.0,
+      "value": 654557.37,
       "market_cap": 11936960540.25
     },
     {
@@ -130,8 +130,8 @@
       "price": 34.65,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 20.0,
-      "value": 700.0,
+      "volume": 379.0,
+      "value": 12886.0,
       "market_cap": 3811500000.0
     },
     {
@@ -141,8 +141,8 @@
       "price": 25.5,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 10.0,
-      "value": 255.0,
+      "volume": 15.0,
+      "value": 382.5,
       "market_cap": 127500000.0
     },
     {
@@ -163,8 +163,8 @@
       "price": 67.0,
       "change": 0.0,
       "change_pct": 0.0,
-      "volume": 263.0,
-      "value": 17259.38,
+      "volume": 40.0,
+      "value": 2665.0,
       "market_cap": 10720354162.0
     },
     {
@@ -185,8 +185,8 @@
       "price": 26.22,
       "change": 0.22,
       "change_pct": 0.85,
-      "volume": 20.0,
-      "value": 550.0,
+      "volume": 50.0,
+      "value": 1375.0,
       "market_cap": 2742332599.68
     }
   ]
